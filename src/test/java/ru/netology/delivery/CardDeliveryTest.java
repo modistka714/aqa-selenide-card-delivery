@@ -21,9 +21,7 @@ class CardDeliveryTest {
 
     private void clearAndTypeDate(String date) {
         var dateInput = $("[data-test-id=date] input");
-        dateInput.click();
-        dateInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-        dateInput.sendKeys(Keys.chord(Keys.COMMAND, "a"), Keys.BACK_SPACE);
+        dateInput.sendKeys(Keys.chord(Keys.SHIFT, Keys.HOME), Keys.BACK_SPACE);
         dateInput.setValue(date);
     }
 

@@ -23,17 +23,10 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Start application and run tests
+      - name: Start application
+        run: nohup java -jar artifacts/app-card-delivery.jar &
+
+      - name: Run tests
         run: |
-          java -jar artifacts/app-card-delivery.jar > app.log 2>&1 &
-          APP_PID=$!
-          for i in $(seq 1 30); do
-            if curl -s http://localhost:9999 > /dev/null; then
-              break
-            fi
-            sleep 1
-          done
+          sleep 10
           ./gradlew test -Dselenide.headless=true
-          TEST_EXIT_CODE=$?
-          kill $APP_PID || true
-          exit $TEST_EXIT_CODE
