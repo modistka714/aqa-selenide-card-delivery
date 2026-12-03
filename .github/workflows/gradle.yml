@@ -27,6 +27,4 @@ jobs:
         run: nohup java -jar artifacts/app-card-delivery.jar &
 
       - name: Run tests
-        run: |
-          sleep 10
-          ./gradlew test -Dselenide.headless=true
+        run: ./gradlew test -Dselenide.headless=true --info
